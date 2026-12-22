@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "village_labor:item/lumberjack_spawn_egg"
+  }
+}

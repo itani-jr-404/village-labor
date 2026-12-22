@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "village_labor:block/sorter_station_side",
+    "end":  "village_labor:block/sorter_station_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "zone_type=lumber":    { "model": "village_labor:block/zone_marker" },
+    "zone_type=mining":    { "model": "village_labor:block/zone_marker" },
+    "zone_type=forestry":  { "model": "village_labor:block/zone_marker" }
+  }
+}

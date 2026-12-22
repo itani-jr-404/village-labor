@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "resource_type=iron":   { "model": "village_labor:block/resource_node_iron" },
+    "resource_type=coal":   { "model": "village_labor:block/resource_node_coal" },
+    "resource_type=copper": { "model": "village_labor:block/resource_node_copper" },
+    "resource_type=gold":   { "model": "village_labor:block/resource_node_gold" },
+    "resource_type=stone":  { "model": "village_labor:block/resource_node_stone" }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "block.village_labor.worker_chest": "Worker Chest",
+  "block.village_labor.salary_chest": "Salary Chest",
+  "block.village_labor.deposit_chest": "Shared Deposit Chest",
+
+  "container.village_labor.worker_chest": "Worker Chest",
+  "container.village_labor.salary_chest": "Salary Chest",
+  "container.village_labor.deposit_chest": "Shared Deposit Chest",
+
+  "item.village_labor.lumberjack_spawn_egg": "Lumberjack Spawn Egg",
+  "entity.village_labor.lumberjack": "Lumberjack",
+
+  "block.village_labor.zone_marker": "Zone Marker",
+  "item.village_labor.zone_assignment_tool": "Zone Assignment Tool",
+
+  "block.village_labor.destination_chest": "Destination Chest",
+  "container.village_labor.destination_chest": "Destination Chest",
+
+  "item.village_labor.sorter_spawn_egg": "Sorter Spawn Egg",
+  "entity.village_labor.sorter": "Sorter",
+
+  "block.village_labor.resource_node": "Resource Node",
+
+  "item.village_labor.miner_spawn_egg": "Miner Spawn Egg",
+  "entity.village_labor.miner": "Miner",
+
+  "block.village_labor.sorter_station": "Sorter Station",
+
+  "item.village_labor.forester_spawn_egg": "Forester Spawn Egg",
+  "entity.village_labor.forester": "Forester",
+
+  "item.village_labor.traveller_token": "Traveller's Token",
+  "item.village_labor.traveller_spawn_egg": "Traveller Spawn Egg",
+  "entity.village_labor.traveller": "Traveller",
+
+  "item.village_labor.agent_spawn_egg": "Agent Spawn Egg",
+  "entity.village_labor.agent": "Agent",
+
+  "gui.village_labor.traveller.title": "Traveller's Map",
+  "gui.village_labor.traveller.existing": "Existing Waypoints",
+  "gui.village_labor.traveller.add": "Add Current Location",
+  "gui.village_labor.traveller.remove": "Remove a Waypoint",
+  "gui.village_labor.traveller.traveller_locations": "Traveller Locations",
+  "gui.village_labor.traveller.my_waypoints": "My Waypoints",
+  "gui.village_labor.traveller.register": "Register This Traveller",
+  "gui.village_labor.traveller.teleport": "Teleport",
+  "gui.village_labor.traveller.save": "Save"
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "category=wood":  { "model": "village_labor:block/destination_chest" },
+    "category=stone": { "model": "village_labor:block/destination_chest" },
+    "category=ores":  { "model": "village_labor:block/destination_chest" },
+    "category=misc":  { "model": "village_labor:block/destination_chest" }
+  }
+}
