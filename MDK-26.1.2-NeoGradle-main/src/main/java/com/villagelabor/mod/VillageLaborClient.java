@@ -95,7 +95,7 @@ public class VillageLaborClient {
             poseStack.pushPose();
             if (state.nameTag != null) {
                 collector.submitNameTag(poseStack, state.nameTagAttachment, 0, state.nameTag,
-                        !state.isDiscrete, state.lightCoords, state.distanceToCameraSq, camera);
+                        !state.isDiscrete, state.lightCoords, camera);
             }
             if (state.scoreText != null && state.nameTagAttachment != null) {
                 float s = STATUS_SCALE;
@@ -109,7 +109,7 @@ public class VillageLaborClient {
                                     state.nameTagAttachment.z * (1 - s));
                 poseStack.scale(s, s, s);
                 collector.submitNameTag(poseStack, state.nameTagAttachment, 0, state.scoreText,
-                        !state.isDiscrete, state.lightCoords, state.distanceToCameraSq, camera);
+                        !state.isDiscrete, state.lightCoords, camera);
             }
             poseStack.popPose();
         }
@@ -198,12 +198,12 @@ public class VillageLaborClient {
         ctx.enqueueWork(() -> {
             Minecraft mc = Minecraft.getInstance();
             switch (payload.mode()) {
-                case NPC -> mc.setScreen(new TravellerScreen(
+                case NPC -> mc.gui.setScreen(new TravellerScreen(
                         payload.mode(), payload.npcPos(), payload.travellerUuid(),
                         payload.playerHasToken(), payload.waypoints(), payload.travellers(),
                         payload.liveTravellers()));
                 case ANIMATE -> {
-                    if (mc.screen instanceof TravellerScreen) mc.setScreen(null);
+                    if (mc.gui.screen() instanceof TravellerScreen) mc.gui.setScreen(null);
                     // Begin fade to black; teleport fires server-side ~1 s later
                     TravellerFadeOverlay.startFadeOut();
                     mc.getSoundManager().play(SimpleSoundInstance.forUI(

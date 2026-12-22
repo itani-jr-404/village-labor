@@ -228,6 +228,9 @@ public class MinerWorkerEntity extends BaseWorkerEntity {
                 toolFetchStuckCycles++;
                 toolFetchStuckTicks = 0;
                 this.getNavigation().stop();
+                if (toolFetchStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
 
                 if (toolFetchStuckCycles >= 10) {
                     VillageLabor.LOGGER.warn(tag() + "Cannot reach WorkerChest at {} — RESTING_NEEDS_TOOL.", workerChestPos);
@@ -356,6 +359,9 @@ public class MinerWorkerEntity extends BaseWorkerEntity {
                 VillageLabor.LOGGER.info(tag() + "Stuck walking to node (attempt {}/{}) — retrying navigation.",
                         totalStuckCycles, MAX_STUCK_CYCLES);
                 this.getNavigation().stop();
+                if (totalStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
             }
         } else {
             stuckTickCount   = 0;
@@ -538,6 +544,9 @@ public class MinerWorkerEntity extends BaseWorkerEntity {
                 chestWalkStuckCycles++;
                 chestWalkStuckTicks = 0;
                 this.getNavigation().stop();
+                if (chestWalkStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
 
                 if (chestWalkStuckCycles >= 10) {
                     // Completely inaccessible — reset cycle counter and log; stay in WALKING_TO_CHEST.

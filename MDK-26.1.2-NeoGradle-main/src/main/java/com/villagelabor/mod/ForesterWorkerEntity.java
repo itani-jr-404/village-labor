@@ -8,6 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
@@ -489,7 +490,7 @@ public class ForesterWorkerEntity extends BaseWorkerEntity {
         }
         playChestSound(workerChestPos);
         // If arrived mid-bonemeal (ran out, targetSpot set, sapling still alive, now have bonemeal), resume.
-        if (targetSpot != null && level().getBlockState(targetSpot.above()).is(BlockTags.SAPLINGS) && carriedBonemeal > 0) {
+        if (targetSpot != null && level().getBlockState(targetSpot.above()).is(BlockItemTags.SAPLINGS.block()) && carriedBonemeal > 0) {
             state = WorkerState.APPLYING_BONEMEAL;
         } else {
             targetSpot = null;
@@ -629,7 +630,7 @@ public class ForesterWorkerEntity extends BaseWorkerEntity {
         BlockState current = level().getBlockState(plantPos);
 
         // Sapling grew — success, move on.
-        if (!current.is(BlockTags.SAPLINGS)) {
+        if (!current.is(BlockItemTags.SAPLINGS.block())) {
             VillageLabor.LOGGER.info("{}Sapling at {} grew into a tree!", tag(), plantPos);
             targetSpot = null;
             state = WorkerState.FINDING_PLANT_SPOT;
@@ -908,7 +909,7 @@ public class ForesterWorkerEntity extends BaseWorkerEntity {
             for (int dz = -radius; dz <= radius; dz++) {
                 BlockPos check = above.offset(dx, 0, dz);
                 BlockState bs = level().getBlockState(check);
-                if (bs.is(BlockTags.SAPLINGS) || bs.is(BlockTags.LOGS)) return true;
+                if (bs.is(BlockItemTags.SAPLINGS.block()) || bs.is(BlockTags.LOGS)) return true;
             }
         }
         return false;

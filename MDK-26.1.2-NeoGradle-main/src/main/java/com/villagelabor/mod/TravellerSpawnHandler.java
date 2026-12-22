@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -86,7 +87,7 @@ public class TravellerSpawnHandler {
                     if (traveller != null) {
                         traveller.setPersistenceRequired();
                         traveller.spawnPos = spawnPos;
-                        var centre = spawnPos.getCenter();
+                        var centre = Vec3.atCenterOf(spawnPos);
                         traveller.setPos(centre.x, centre.y, centre.z);
                         level.addFreshEntity(traveller);
                         VillageLabor.LOGGER.info("[TravellerSpawn] Spawned Traveller at {} near village centroid {}.", spawnPos, villageCentre);

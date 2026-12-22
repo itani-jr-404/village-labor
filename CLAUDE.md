@@ -12,12 +12,21 @@
 | **Mod name** | Autonomous Worker System (working title)                     |
 | **Mod ID** | `village_labor`                                              |
 | **Package** | `com.villagelabor.mod`                                       |
-| **Target platform** | NeoForge 26.1.2.71 (official release)                          |
-| **Minecraft version** | 26.1.2 (confirmed working with other mods — do NOT change)   |
+| **Target platform** | NeoForge — one branch per MC version (see below)             |
+| **Minecraft version** | 26.1.2 on `master`; 26.2 on `MC-26.2-Port`                  |
 | **Language** | Java 25                                                      |
 | **IDE** | IntelliJ IDEA                                                |
 
-> ⚠️ **Do not suggest Forge, Fabric, or Quilt.** Target is NeoForge 26.1.2.71 (official, non-beta) / MC 26.1.2. gradle.properties is confirmed correct. Always check NeoForge API compatibility before writing code.
+> ⚠️ **Do not suggest Forge, Fabric, or Quilt.** NeoForge only. Always check NeoForge API compatibility before writing code.
+
+**Dual-version branch layout (since 2026-07-13):**
+
+| Branch | MC | NeoForge | NeoGradle | Jar |
+|---|---|---|---|---|
+| `master` | 26.1.2 | 26.1.2.71 (official) | 7.1.36 | `village_labor-1.0.0.jar` |
+| `MC-26.2-Port` | 26.2 | 26.2.0.11-beta | 7.1.38 | `village_labor-1.0.0+26.2.jar` |
+
+Do NOT merge `MC-26.2-Port` into `master` — one branch per MC version is the standard modder practice; each MC version needs its own compiled jar. The port procedure for future MC versions is documented in `Test Logs/PORT-26.2-PLAN.md` (§ Future versions policy) and the 26.2 API changes in `documentation/development/api-notes.md`.
 
 ---
 

@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -35,6 +36,7 @@ public class TravellerEntity extends BaseWorkerEntity {
     private int travellerTick = 0;
     private int postInteractionCooldown = 0; // ticks to suppress wandering after player interaction
     private int camelMissingTicks = 0; // counts 60-tick checks where stored camelUUID was not found
+    private int releashAttempts = 0;   // automatic re-leashes for the current camel; capped so a far/penned camel doesn't loop the lead-snap sound forever
 
     public TravellerEntity(EntityType<? extends TravellerEntity> type, Level level) {
         super(type, level);
@@ -67,7 +69,18 @@ public class TravellerEntity extends BaseWorkerEntity {
             if (camelEntity instanceof Camel camel) {
                 camelMissingTicks = 0;
                 if (!camel.isLeashed()) {
-                    camel.setLeashedTo(this, false); // silent — no broadcast sound on automatic re-leash
+                    // Cap automatic re-leashes: a camel that keeps snapping the lead is too far
+                    // away (or penned) — endless retries just loop the vanilla lead-break sound.
+                    if (releashAttempts < 3) {
+                        releashAttempts++;
+                        camel.setLeashedTo(this, false); // no packet broadcast on automatic re-leash
+                        if (releashAttempts == 3) {
+                            VillageLabor.LOGGER.info("{}Camel keeps breaking the lead — giving up after {} re-leash attempts.",
+                                    tag(), releashAttempts);
+                        }
+                    }
+                } else {
+                    releashAttempts = 0; // lead is holding — future recoveries allowed again
                 }
             } else {
                 // Stored camel is dead or unloaded — after 5 misses adopt the nearest willing camel
@@ -80,6 +93,7 @@ public class TravellerEntity extends BaseWorkerEntity {
                         if (!candidate.isLeashed() && !candidate.isVehicle()) {
                             candidate.setLeashedTo(this, false);
                             camelUUID = candidate.getUUID();
+                            releashAttempts = 0; // fresh camel, fresh re-leash budget
                             VillageLabor.LOGGER.info("{}Adopted new Camel companion (UUID={}).", tag(), camelUUID);
                             break;
                         }
@@ -124,12 +138,13 @@ public class TravellerEntity extends BaseWorkerEntity {
 
     private void spawnCamel() {
         ServerLevel sl = (ServerLevel) level();
-        Camel camel = (Camel) EntityType.CAMEL.create(sl, EntitySpawnReason.MOB_SUMMONED);
+        Camel camel = (Camel) EntityTypes.CAMEL.create(sl, EntitySpawnReason.MOB_SUMMONED);
         if (camel != null) {
             camel.setPos(getX(), getY(), getZ());
             sl.addFreshEntity(camel);
             camel.setLeashedTo(this, true);
             camelUUID = camel.getUUID();
+            releashAttempts = 0; // fresh camel, fresh re-leash budget
             VillageLabor.LOGGER.info("{}Spawned Camel companion (UUID={}).", tag(), camelUUID);
         }
     }

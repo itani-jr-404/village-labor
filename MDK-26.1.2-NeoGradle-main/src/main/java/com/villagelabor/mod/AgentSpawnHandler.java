@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -79,7 +80,7 @@ public class AgentSpawnHandler {
                     if (agent != null) {
                         agent.setPersistenceRequired();
                         agent.spawnPos = spawnPos;
-                        var centre = spawnPos.getCenter();
+                        var centre = Vec3.atCenterOf(spawnPos);
                         agent.setPos(centre.x, centre.y, centre.z);
                         level.addFreshEntity(agent);
                         AgentSavedData.get(level).registerOrUpdate(agent.getUUID(), spawnPos);

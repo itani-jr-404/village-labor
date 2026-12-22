@@ -425,6 +425,9 @@ public class SorterWorkerEntity extends BaseWorkerEntity {
                 depositWalkStuckCycles++;
                 depositWalkStuckTicks = 0;
                 this.getNavigation().stop();
+                if (depositWalkStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
 
                 if (depositWalkStuckCycles >= 10) {
                     VillageLabor.LOGGER.warn(tag() + "Severely stuck walking to deposit chest at {} — resetting.", depositChestPos);
@@ -542,6 +545,9 @@ public class SorterWorkerEntity extends BaseWorkerEntity {
                 destWalkStuckCycles++;
                 destWalkStuckTicks = 0;
                 this.getNavigation().stop();
+                if (destWalkStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
 
                 if (destWalkStuckCycles >= 10) {
                     VillageLabor.LOGGER.warn(tag() + "Severely stuck walking to {} destination chest at {} — resetting.", currentCategory, dest);

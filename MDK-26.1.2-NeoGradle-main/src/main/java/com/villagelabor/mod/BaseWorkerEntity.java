@@ -618,7 +618,7 @@ public abstract class BaseWorkerEntity extends PathfinderMob {
      *
      * Returns true if a hop was issued. Physics only (velocity impulse) — never a teleport.
      */
-    private boolean tryHopOffObstacle(BlockPos feet) {
+    protected boolean tryHopOffObstacle(BlockPos feet) {
         BlockPos standingOn = isPartialHeightBlock(feet) ? feet
                             : isPartialHeightBlock(feet.below()) ? feet.below() : null;
 

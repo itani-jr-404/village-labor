@@ -11,7 +11,7 @@ The Autonomous Worker System adds custom worker entities to Minecraft that form 
 
 Workers are not magic machines. They walk, use tools, eat food, sleep at night, and flee from danger. They stop when resources run out and wait for the player to resupply — keeping the system survival-balanced rather than overpowered.
 
-**Platform:** NeoForge 26.1.2.71 · **Minecraft:** 26.1.2 · **Language:** Java 25
+**Platform:** NeoForge 26.2.0.11-beta · **Minecraft:** 26.2 · **Language:** Java 25
 
 > **Single-player only.** This mod is a personal portfolio project, not designed or tested for server / multiplayer use. Use in single-player survival only.
 
@@ -133,19 +133,24 @@ This project is designed to demonstrate meaningful CS skills beyond a simple gam
 **Prerequisites:**
 - Java 25
 - IntelliJ Idea
-- NeoForge 26.1.2.71
-- Minecraft 26.1.2
+
+**Supported Minecraft versions** (one branch per MC version — check out the branch matching your game):
+
+| Branch | Minecraft | NeoForge | Jar |
+|---|---|---|---|
+| `master` | 26.1.2 | 26.1.2.71 | `village_labor-1.0.0.jar` |
+| `MC-26.2-Port` | 26.2 | 26.2.0.11-beta | `village_labor-1.0.0+26.2.jar` |
 
 **Run in development:**
 ```bash
-git clone https://github.com/itani-jr-404/village-labor.git
+git clone -b MC-26.2-Port https://github.com/itani-jr-404/village-labor.git
 cd village-labor/MDK-26.1.2-NeoGradle-main
 ./gradlew runClient
 ```
 
 **Build the jar:** run `./gradlew build` in the same folder. The jar is written to `build/libs/`.
 
-**Install:** install NeoForge 26.1.2.71 or newer for Minecraft 26.1.2, then put the jar in your `mods` folder. For Minecraft 26.2, use the `MC-26.2-Port` branch instead.
+**Install:** install the matching NeoForge version from the table above, then put the jar for your Minecraft version in your `mods` folder.
 
 **Report a bug:** [open an issue](https://github.com/itani-jr-404/village-labor/issues).
 

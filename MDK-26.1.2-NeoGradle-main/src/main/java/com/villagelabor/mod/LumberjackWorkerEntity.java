@@ -233,6 +233,9 @@ public class LumberjackWorkerEntity extends BaseWorkerEntity {
                 toolFetchStuckTicks = 0;
                 clearNearbyLeaves(currentPos);
                 this.getNavigation().stop();
+                if (toolFetchStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
 
                 if (toolFetchStuckCycles >= 10) {
                     VillageLabor.LOGGER.warn(tag() + "Cannot reach WorkerChest at {} — RESTING_NEEDS_TOOL.", workerChestPos);
@@ -409,6 +412,9 @@ public class LumberjackWorkerEntity extends BaseWorkerEntity {
                         currentPos, totalStuckCycles, MAX_STUCK_CYCLES);
                 clearNearbyLeaves(currentPos);
                 this.getNavigation().stop();
+                if (totalStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
             }
         } else {
             stuckTickCount   = 0;
@@ -684,6 +690,9 @@ public class LumberjackWorkerEntity extends BaseWorkerEntity {
                 chestWalkStuckTicks = 0;
                 clearNearbyLeaves(currentPos);
                 this.getNavigation().stop();
+                if (chestWalkStuckCycles == 1 && tryHopOffObstacle(currentPos)) {
+                    VillageLabor.LOGGER.info(tag() + "Wedged on an obstacle at {} — hopping off.", currentPos);
+                }
 
                 if (chestWalkStuckCycles >= 10) {
                     // Completely inaccessible — give up and wait for the player to fix the path.

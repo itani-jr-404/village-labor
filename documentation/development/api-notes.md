@@ -1,6 +1,27 @@
 # NeoForge API Notes
 
 Documented gotchas and API decisions specific to NeoForge 26.1.2.71 / Minecraft 26.1.2.
+For the MC 26.2 branch (`MC-26.2-Port`), see the section below — future ports start there.
+
+---
+
+## MC 26.2 API Changes (MC-26.2-Port branch)
+
+Every vanilla/NeoForge API that changed between MC 26.1.2 and 26.2 and affected this mod.
+All replacements were verified against the decompiled 26.2 sources
+(`build/neoForm/neoFormJoined26.2-1/steps/transformSource/outputs.jar`) — grep there first on future ports.
+
+| 26.1.2 API | 26.2 replacement | Affected files |
+|---|---|---|
+| `SubmitNodeCollector.submitNameTag(PoseStack, Vec3, int, Component, boolean, int, double, CameraRenderState)` | same minus the `double distanceToCameraSq` param | `VillageLaborClient` (×2 — THE 26.2 crash site) |
+| `Minecraft.setScreen(s)` / `Minecraft.screen` | `mc.gui.setScreen(s)` / `mc.gui.screen()` — screen management moved into `Gui` (public field) | `VillageLaborClient` |
+| `BlockPos.getCenter()` | `Vec3.atCenterOf(pos)` (method removed from `BlockPos`) | `AgentSpawnHandler`, `TravellerSpawnHandler` |
+| `BlockTags.SAPLINGS` | `BlockItemTags.SAPLINGS.block()` — vanilla merged paired block/item tags into `net.minecraft.tags.BlockItemTags`; `BlockTags.LOGS` and `ItemTags.SAPLINGS` still exist | `ForesterWorkerEntity` (×3) |
+| `EntityType.CAMEL` | `EntityTypes.CAMEL` — entity type constants moved to new `net.minecraft.world.entity.EntityTypes` holder | `TravellerEntity` |
+
+**Behavioral change (no compile error):** `Leashable` in 26.2 plays an audible `LEAD_BREAK` world sound whenever a lead snaps (too-far behavior). The Traveller's silent 60-tick camel re-leash loop became an endless sound loop — fixed with a 3-attempt cap (`releashAttempts` in `TravellerEntity`).
+
+**Toolchain:** 26.2 requires NeoGradle **7.1.38+** (7.1.36's jar-merge tool injects `@OnlyIn` on inner classes, which makes `neoFormPatch` reject 8 hunks). If `neoFormSetup` fails with `zip END header not found`, a truncated Mojang jar got cached — check `~/.gradle/caches/ng_execute/*/server.jar` size against the version manifest and replace it (NeoGradle marks downloads "healthy" without verifying them).
 
 ---
 

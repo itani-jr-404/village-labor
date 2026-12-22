@@ -17,6 +17,33 @@
 
 ---
 
+## MC 26.2 Port
+*2026-07-13 — branch `MC-26.2-Port`; `master` remains the 26.1.2 version*
+
+### Context
+Running `village_labor-1.0.0.jar` (built for 26.1.2) on MC 26.2 / NeoForge 26.2.0.11-beta crashed on the first mod entity rendered (`NoSuchMethodError: SubmitNodeCollector.submitNameTag(...)` at `VillageLaborClient$WorkerRenderer.submitNameDisplay`). Every MC version needs its own compiled jar; this port recompiles against 26.2 and fixes the changed APIs. All replacements were verified against the decompiled 26.2 sources (`build/neoForm/.../transformSource/outputs.jar`), not guessed.
+
+### Changes
+- **Version bump (`gradle.properties`)** — `minecraft_version` 26.1.2 → 26.2, `minecraft_version_range` → `[26.2,26.3)`, `neo_version` 26.1.2.71 → 26.2.0.11-beta, `mod_version` 1.0.0 → `1.0.0+26.2` (keeps the two jars distinguishable). Kept NeoForge at .11-beta (not .12) so `mods.toml`'s `versionRange="[${neo_version},)"` still accepts the user's .11 instance.
+- **NeoGradle 7.1.36 → 7.1.38 (`build.gradle`)** — required: 7.1.36's jar-merge tool injected `@OnlyIn` annotations on inner classes that 26.2's NeoForm patches don't expect, failing `neoFormPatch` with 8 hunk rejects. 7.1.38 matches the tooling the 26.2 patches were generated with.
+- **`submitNameTag` signature (THE crash fix, `VillageLaborClient.java`)** — 26.2 removed the `double distanceToCameraSq` parameter; dropped that argument from both calls (name line + status sub-line) in `WorkerRenderer.submitNameDisplay`. Behavior unchanged: gold name + colored status, sub-line within 10 blocks.
+- **Screen management moved to `Gui` (`VillageLaborClient.java`)** — `Minecraft.setScreen(...)` / `Minecraft.screen` no longer exist; Traveller GUI open/close now uses `mc.gui.setScreen(...)` / `mc.gui.screen()`.
+- **`BlockPos.getCenter()` removed (`AgentSpawnHandler`, `TravellerSpawnHandler`)** — replaced with `Vec3.atCenterOf(spawnPos)` at both NPC spawn sites.
+- **Block/item tags unified (`ForesterWorkerEntity`)** — `BlockTags.SAPLINGS` no longer exists (vanilla merged paired tags into `BlockItemTags`); replaced with `BlockItemTags.SAPLINGS.block()` at all 3 usages. `BlockTags.LOGS` and `ItemTags.SAPLINGS` still exist and were left untouched.
+- **EntityType constants moved (`TravellerEntity`)** — `EntityType.CAMEL` → `EntityTypes.CAMEL` (new `net.minecraft.world.entity.EntityTypes` holder class) in `spawnCamel()`.
+- **Mod metadata polish (`neoforge.mods.toml`, also applied to `master`)** — rewrote the mods-list description ("Autonomous worker villagers that gather, sort, and manage resources - a survival-friendly village labor economy.") and enabled `displayURL` pointing to the GitHub repo.
+- **README platform line updated for this branch** — the header still said NeoForge 26.1.2.71 / MC 26.1.2; now says 26.2.0.11-beta / 26.2 (the branch table below it was already correct).
+
+### Bug Fixes (found during the 26.2 smoke test)
+- **Traveller camel re-leash sound loop** — when the camel died or wandered out of lead range, the 60-tick re-leash check retried forever; in 26.2 every failed cycle plays the vanilla lead-break sound (~every 3 s). Automatic re-leashes are now capped at 3 per camel (`releashAttempts` counter, session-only): the counter resets when the lead actually holds or a new camel is spawned/adopted, and after 3 consecutive failures the Traveller gives up (logged once) — matching the intended "camel died / went far away, that's fine" behavior.
+- **Lumberjack never used the KI-2 hop escape** — Phase 15 wired `tryHopOffObstacle` only into the Forester; the Lumberjack's three legacy stuck handlers (tool fetch, walking-to-log, deposit walk) only cleared leaves and cycled approach angles, so a Lumberjack wedged on a chest/partial block never jumped free (observed in run-2026-07-13_11-30-04.log: repeated "Stuck at ... clearing leaves" at one position). `BaseWorkerEntity.tryHopOffObstacle` is now `protected`, and each of the three handlers attempts one hop on the first stuck cycle at a spot (counters reset on movement — same one-hop-per-spot policy as the base helper).
+- **Miner and Sorter hop escape (all-workers parity)** — same gap and same fix as the Lumberjack: the Miner's three legacy stuck handlers (pickaxe fetch, walking-to-node, deposit walk) and the Sorter's two (deposit walk, destination walk) now attempt one `tryHopOffObstacle` hop on the first stuck cycle before the existing approach-angle rerouting escalates. Every task-navigating worker (Lumberjack, Miner, Sorter, Forester) now has jump + reroute + abort; Traveller and Agent are deliberately excluded (cosmetic wandering only, no task navigation).
+
+### Build-infrastructure notes (not code changes)
+- **Corrupt `server.jar` download poisoned two cache layers** — the first 26.2 build truncated Mojang's server.jar at 48 MB (expected 60,894,273 bytes); NeoGradle cached it as "healthy" in `~/.gradle/caches/ng_execute/` and Gradle's build cache stored it too, so every rebuild silently restored the corrupt copy. Fix: purge the poisoned `build-cache-1` entry, replace the jar inside the `ng_execute` entry with a SHA-1-verified fresh download.
+
+---
+
 ## Phase 15 — KI-2 Fix & Mod Completion
 *2026-07-12*
 
@@ -41,9 +68,6 @@
 
 ### Changes
 - **Mod declared feature-complete** — Phase 15 scope discussion concluded: no further features will be built. All remaining roadmap ideas (Builder/Farmer/Fisher/Excavator/Courier workers, V2 task-claiming, V3 load balancing, DestinationChest filter GUI + ChestLinkerTool, WorkerContract, worker leveling, animated zone visualizer) were moved to "Possible Future Expansion" across CLAUDE.md, README.md, and documentation/. CV/portfolio work follows separately.
-
-### Changes (2026-07-13)
-- **Mod metadata polish (`neoforge.mods.toml`, also applied to `MC-26.2-Port`)** — rewrote the mods-list description ("Autonomous worker villagers that gather, sort, and manage resources - a survival-friendly village labor economy.") and enabled `displayURL` pointing to the GitHub repo.
 
 ---
 
